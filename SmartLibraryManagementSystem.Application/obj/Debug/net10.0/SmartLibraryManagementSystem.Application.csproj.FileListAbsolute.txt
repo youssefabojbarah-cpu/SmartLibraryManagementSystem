@@ -1,0 +1,15 @@
+C:\Users\Admin\Desktop\SmartLibraryManagementSystem\SmartLibraryManagementSystem.Application\bin\Debug\net10.0\SmartLibraryManagementSystem.Application.deps.json
+C:\Users\Admin\Desktop\SmartLibraryManagementSystem\SmartLibraryManagementSystem.Application\bin\Debug\net10.0\SmartLibraryManagementSystem.Application.dll
+C:\Users\Admin\Desktop\SmartLibraryManagementSystem\SmartLibraryManagementSystem.Application\bin\Debug\net10.0\SmartLibraryManagementSystem.Application.pdb
+C:\Users\Admin\Desktop\SmartLibraryManagementSystem\SmartLibraryManagementSystem.Application\bin\Debug\net10.0\SmartLibraryManagementSystem.Domain.dll
+C:\Users\Admin\Desktop\SmartLibraryManagementSystem\SmartLibraryManagementSystem.Application\bin\Debug\net10.0\SmartLibraryManagementSystem.Domain.pdb
+C:\Users\Admin\Desktop\SmartLibraryManagementSystem\SmartLibraryManagementSystem.Application\obj\Debug\net10.0\SmartLibraryManagementSystem.Application.csproj.AssemblyReference.cache
+C:\Users\Admin\Desktop\SmartLibraryManagementSystem\SmartLibraryManagementSystem.Application\obj\Debug\net10.0\SmartLibraryManagementSystem.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Admin\Desktop\SmartLibraryManagementSystem\SmartLibraryManagementSystem.Application\obj\Debug\net10.0\SmartLibraryManagementSystem.Application.AssemblyInfoInputs.cache
+C:\Users\Admin\Desktop\SmartLibraryManagementSystem\SmartLibraryManagementSystem.Application\obj\Debug\net10.0\SmartLibraryManagementSystem.Application.AssemblyInfo.cs
+C:\Users\Admin\Desktop\SmartLibraryManagementSystem\SmartLibraryManagementSystem.Application\obj\Debug\net10.0\SmartLibraryManagementSystem.Application.csproj.CoreCompileInputs.cache
+C:\Users\Admin\Desktop\SmartLibraryManagementSystem\SmartLibraryManagementSystem.Application\obj\Debug\net10.0\SmartLib.44C24FFF.Up2Date
+C:\Users\Admin\Desktop\SmartLibraryManagementSystem\SmartLibraryManagementSystem.Application\obj\Debug\net10.0\SmartLibraryManagementSystem.Application.dll
+C:\Users\Admin\Desktop\SmartLibraryManagementSystem\SmartLibraryManagementSystem.Application\obj\Debug\net10.0\refint\SmartLibraryManagementSystem.Application.dll
+C:\Users\Admin\Desktop\SmartLibraryManagementSystem\SmartLibraryManagementSystem.Application\obj\Debug\net10.0\SmartLibraryManagementSystem.Application.pdb
+C:\Users\Admin\Desktop\SmartLibraryManagementSystem\SmartLibraryManagementSystem.Application\obj\Debug\net10.0\ref\SmartLibraryManagementSystem.Application.dll

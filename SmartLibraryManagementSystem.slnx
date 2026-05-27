@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="SmartLibraryManagementSystem.Application/SmartLibraryManagementSystem.Application.csproj" />
+  <Project Path="SmartLibraryManagementSystem.Domain/SmartLibraryManagementSystem.Domain.csproj" />
+  <Project Path="SmartLibraryManagementSystem.Infrastructure/SmartLibraryManagementSystem.Infrastructure.csproj" />
+  <Project Path="SmartLibraryManagementSystem.Presentation/SmartLibraryManagementSystem.Presentation.csproj" />
+</Solution>
