@@ -6,12 +6,12 @@ namespace Domain.Entities
         public string Title { get; private set; }
         public string Author { get; private set; }
         public string ISBN { get; private set; }
-        public int CategoryId { get; private set; }
+        public Category Category { get; private set; }
         public int Quantity { get; private set; }
         public int AvailableQuantity { get; private set; }
         public int PublishedYear { get; private set; }
 
-        public Book(string title, string author, string isbn, int categoryId, int quantity, int publishedYear)
+        public Book(string title, string author, string isbn, Category category, int quantity, int publishedYear)
         {
             if (string.IsNullOrWhiteSpace(title))
                 throw new ArgumentException($"{nameof(title)} cannot be empty.");
@@ -20,13 +20,13 @@ namespace Domain.Entities
                 throw new ArgumentException($"{nameof(author)} cannot be empty.");
             
             if (string.IsNullOrWhiteSpace(isbn))
-                throw new ArgumentException("Invalid ISBN");
-            
-            if (categoryId <= 0)
-                throw new ArgumentOutOfRangeException("CategoryId must be greater than 0.");
+                throw new ArgumentException("ISBN cannot be empty.");
+
+            if (category is null)
+                throw new ArgumentNullException(nameof(category));
             
             if (quantity <= 0)
-                throw new ArgumentOutOfRangeException(nameof(quantity)+" Invalid quantity ! Can not be letter than 1");
+                throw new ArgumentOutOfRangeException("Quantity must be greater than 0.");
 
             if (publishedYear < 1900 || publishedYear > DateTime.Now.Year)
                 throw new ArgumentException("Invalid published year.");
@@ -34,7 +34,7 @@ namespace Domain.Entities
             Title = title;
             Author = author;
             ISBN = isbn;
-            CategoryId = categoryId;
+            Category = category;
             Quantity = quantity;
             AvailableQuantity = quantity;
             PublishedYear = publishedYear; 
