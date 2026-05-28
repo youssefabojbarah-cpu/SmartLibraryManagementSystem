@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SmartLibraryManagementSystem.Application")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e93d920bbde630ff4a156650acd2c068970ca086")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+627c5bb188fe01cb8c27f33cb2cb4d23f44468af")]
 [assembly: System.Reflection.AssemblyProductAttribute("SmartLibraryManagementSystem.Application")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SmartLibraryManagementSystem.Application")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
