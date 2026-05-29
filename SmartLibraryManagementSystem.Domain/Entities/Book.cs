@@ -59,5 +59,36 @@ namespace Domain.Entities
             Quantity += amount;
             AvailableQuantity += amount;
         }
+        public void ChangeTitle(string title)
+        {
+            if (string.IsNullOrWhiteSpace(title))
+                throw new ArgumentException($"{nameof(title)} cannot be empty.");
+            
+            Title = title;
+        }
+
+        public void ChangeAuthor(string author)
+        {
+            if (string.IsNullOrWhiteSpace(author))
+                throw new ArgumentException($"{nameof(author)} cannot be empty.");
+            
+            Author = author;
+        }
+
+        public void ChangeCategory(Category category)
+        {
+            if (category is null)
+                throw new ArgumentNullException(nameof(category));
+
+            Category = category;
+        }
+
+        public void ChangePublishedYear(int publishedYear)
+        {
+            if (publishedYear < 1900 || publishedYear > DateTime.Now.Year)
+                throw new ArgumentException("Invalid published year.");
+
+            PublishedYear = publishedYear;
+        }
     }
 }
