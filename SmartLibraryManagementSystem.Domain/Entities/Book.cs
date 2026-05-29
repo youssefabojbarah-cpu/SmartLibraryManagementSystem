@@ -90,5 +90,10 @@ namespace Domain.Entities
 
             PublishedYear = publishedYear;
         }
+
+        public void SetId(int id)
+        {
+            Id = id;
+        }
     }
 }

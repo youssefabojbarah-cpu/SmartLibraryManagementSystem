@@ -12,6 +12,7 @@ namespace Application.Services
         }
 
         private int GetNextId() => ++_nextId;
+
         public Book? FindBookById(int id)
         {
             foreach (var book in _books)
@@ -22,6 +23,7 @@ namespace Application.Services
 
             return null;
         }
+
         private Book GetBookOrThrow(int id)
         {
             Book? book = FindBookById(id);
@@ -42,10 +44,10 @@ namespace Application.Services
                 if (book.ISBN == b.ISBN)
                     throw new ArgumentException("A book with the same ISBN already exists.");
             }
+
             book.SetId(GetNextId());
             _books.Add(book);
         }
-
 
         public void RemoveBook(int id)
         {

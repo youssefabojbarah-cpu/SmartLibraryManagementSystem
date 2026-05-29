@@ -53,5 +53,10 @@ namespace Domain.Entities
             
             Role = role;
         }
+
+        public void SetId(int id)
+        {
+            Id = id;
+        }
     }
 }
