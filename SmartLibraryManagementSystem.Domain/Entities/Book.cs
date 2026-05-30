@@ -39,6 +39,7 @@ namespace Domain.Entities
             AvailableQuantity = quantity;
             PublishedYear = publishedYear; 
         }
+
         public bool IsAvailable()
         {
             return AvailableQuantity > 0;   
@@ -51,6 +52,7 @@ namespace Domain.Entities
 
             AvailableQuantity--;
         }
+
         public void IncreaseQuantity(int amount)
         {
             if (amount <= 0)
@@ -59,6 +61,15 @@ namespace Domain.Entities
             Quantity += amount;
             AvailableQuantity += amount;
         }
+        
+        public void ReturnBook()
+        {
+            if (AvailableQuantity >= Quantity)
+            throw new InvalidOperationException("All copies are already available.");
+            
+            AvailableQuantity++;
+        }
+
         public void ChangeTitle(string title)
         {
             if (string.IsNullOrWhiteSpace(title))

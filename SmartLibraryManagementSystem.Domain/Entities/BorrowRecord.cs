@@ -29,5 +29,10 @@ namespace Domain.Entities
             ReturnDate = DateTime.Now;
         }
 
+        public void SetId(int id)
+        {
+            Id = id;
+        }
+
     }
 }
