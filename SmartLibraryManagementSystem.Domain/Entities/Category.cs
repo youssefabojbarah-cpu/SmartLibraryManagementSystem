@@ -23,5 +23,10 @@ namespace Domain.Entities
             Name = name;
             Description = description;
         }
+
+        public void SetId(int id)
+        {
+            Id = id;
+        }
     }
 }
