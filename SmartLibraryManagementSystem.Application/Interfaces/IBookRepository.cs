@@ -7,6 +7,8 @@ namespace Application.Interfaces
 
         void Remove(Book book);
 
+        void Update(Book book);
+
         Book? GetById(int id);
 
         Book? GetByISBN(string isbn);

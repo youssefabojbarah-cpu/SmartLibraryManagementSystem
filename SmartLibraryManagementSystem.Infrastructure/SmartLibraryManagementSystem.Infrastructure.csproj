@@ -1,6 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
+    <ProjectReference Include="..\SmartLibraryManagementSystem.Application\SmartLibraryManagementSystem.Application.csproj" />
     <ProjectReference Include="..\SmartLibraryManagementSystem.Domain\SmartLibraryManagementSystem.Domain.csproj" />
   </ItemGroup>
 

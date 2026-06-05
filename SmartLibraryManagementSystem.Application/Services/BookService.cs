@@ -1,27 +1,18 @@
 using Domain.Entities;
-
+using Application.Interfaces;
 namespace Application.Services
 {
     public class BookService
     {
-        private int _nextId = 0;
-        private readonly List<Book> _books;
-        public BookService()
+        private readonly IBookRepository _bookRepository;
+        public BookService(IBookRepository bookRepository)
         {
-            _books = new List<Book>();
+            _bookRepository = bookRepository;
         }
-
-        private int GetNextId() => ++_nextId;
 
         public Book? FindBookById(int id)
         {
-            foreach (var book in _books)
-            {
-                if (book.Id == id)
-                    return book;
-            }
-
-            return null;
+            return _bookRepository.GetById(id);
         }
 
         private Book GetBookOrThrow(int id)
@@ -39,21 +30,18 @@ namespace Application.Services
             if (book is null)
                 throw new ArgumentNullException(nameof(book));
 
-            foreach(Book b in _books)
-            {
-                if (book.ISBN == b.ISBN)
-                    throw new ArgumentException("A book with the same ISBN already exists.");
-            }
+            if (_bookRepository.GetByISBN(book.ISBN) is not null)
+                throw new ArgumentException(
+                    "A book with the same ISBN already exists.");
 
-            book.SetId(GetNextId());
-            _books.Add(book);
+            _bookRepository.Add(book);
         }
 
         public void RemoveBook(int id)
         {
             Book book = GetBookOrThrow(id);
 
-            _books.Remove(book);
+            _bookRepository.Remove(book);
         }
 
         public void ChangeTitle(int id, string newTitle)
@@ -61,6 +49,8 @@ namespace Application.Services
             Book book = GetBookOrThrow(id);
 
             book.ChangeTitle(newTitle);
+
+            _bookRepository.Update(book);
         }
 
         public void ChangeAuthor(int id, string newAuthor)
@@ -68,6 +58,8 @@ namespace Application.Services
             Book book = GetBookOrThrow(id);
             
             book.ChangeAuthor(newAuthor);
+
+            _bookRepository.Update(book);
         }
 
         public void ChangeCategory(int id, Category newCategory)
@@ -75,6 +67,8 @@ namespace Application.Services
             Book book = GetBookOrThrow(id);
             
             book.ChangeCategory(newCategory);
+
+            _bookRepository.Update(book);
         }
 
         public void ChangePublishedYear(int id, int newPublishedYear)
@@ -82,14 +76,16 @@ namespace Application.Services
             Book book = GetBookOrThrow(id);
                 
             book.ChangePublishedYear(newPublishedYear);
+
+            _bookRepository.Update(book);
         }
         public IReadOnlyCollection<Book> GetAllBooks()
         {
-            return _books;
+            return _bookRepository.GetAll();
         }
         public Book? SearchByTitle(string title)
         {
-            foreach (Book book in _books)
+            foreach (Book book in _bookRepository.GetAll())
             {
                 if (book.Title.ToLower() == title.ToLower())
                     return book;
@@ -100,7 +96,7 @@ namespace Application.Services
         {
             List<Book> booksByAuthor = new List<Book>();
 
-            foreach (Book book in _books)
+            foreach (Book book in _bookRepository.GetAll())
             {
                 if (book.Author.ToLower() == Author.ToLower())
                     booksByAuthor.Add(book);
