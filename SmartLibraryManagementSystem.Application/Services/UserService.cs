@@ -1,34 +1,26 @@
+using Application.Interfaces;
 using Domain.Entities;
 using Domain.Enums;
 namespace Application.Services
 {
     public class UserService
     {
-        private int _nextId = 0;
 
-        private readonly List<User> _users;
+        private readonly IUserRepository _userRepository;
 
-        public UserService()
+        public UserService(IUserRepository userRepository)
         {
-            _users = new List<User>();
+            _userRepository = userRepository;
         }
-
-        private int GetNextId() => ++_nextId;
 
         public User? FindUserById(int id)
         {
-            foreach (var user in _users)
-            {
-                if (user.Id == id)
-                    return user;
-            }
-
-            return null;
+            return _userRepository.GetById(id);
         }
 
         private User GetUserOrThrow(int id)
         {
-            User? user = FindUserById(id);
+            User? user = _userRepository.GetById(id);
 
             if (user is null)
                 throw new InvalidOperationException("User not found.");
@@ -41,21 +33,21 @@ namespace Application.Services
             if (user is null)
                 throw new ArgumentNullException(nameof(user));
 
-            foreach (User u in _users)
+            foreach (User u in _userRepository.GetAll())
             {
-                if (user.Email.ToLower() == u.Email.ToLower())
-                    throw new InvalidOperationException("A User with the same email already exists.");
+                if (_userRepository.GetByEmail(user.Email) is not null)
+                    throw new InvalidOperationException(
+                        "A User with the same email already exists.");
             }
 
-            user.SetId(GetNextId());
-            _users.Add(user);
+            _userRepository.Add(user);
         }
         
         public void RemoveUser(int id)
         {
             User user = GetUserOrThrow(id);
 
-            _users.Remove(user);
+            _userRepository.Remove(user);
         }
 
         public void ChangeName(int id, string name)
@@ -63,19 +55,24 @@ namespace Application.Services
             User user = GetUserOrThrow(id);
 
             user.ChangeName(name);
+
+            _userRepository.Update(user);
         }
 
         public void ChangeEmail(int id, string email)
         {
             User user = GetUserOrThrow(id);
 
-            foreach (User u in _users)
+            foreach (User u in _userRepository.GetAll())
             {
-                if (u.Email.ToLower() == email.ToLower())
-                    throw new InvalidOperationException("A User with the same email already exists.");
+                if (_userRepository.GetByEmail(email) is not null)
+                    throw new InvalidOperationException(
+                        "A User with the same email already exists.");
             }
 
             user.ChangeEmail(email);
+
+            _userRepository.Update(user);
         }
         
         public void ChangeRole(int id, UserRole role)
@@ -83,13 +80,15 @@ namespace Application.Services
             User user = GetUserOrThrow(id);
 
             user.ChangeRole(role);
+
+            _userRepository.Update(user);
         }
 
-        public IReadOnlyCollection<User> GetAllUsers() => _users;
+        public IReadOnlyCollection<User> GetAllUsers() => _userRepository.GetAll();
 
         public User? SearchByEmail(string email)
         {
-            foreach (var user in _users)
+            foreach (var user in _userRepository.GetAll())
             {
                 if (user.Email.ToLower() == email.ToLower())
                     return user;
@@ -102,7 +101,7 @@ namespace Application.Services
         {
             List<User> users = new List<User>();
 
-            foreach (var user in _users)
+            foreach (var user in _userRepository.GetAll())
             {
                 if (user.Name.ToLower() == name.ToLower())
                     users.Add(user);

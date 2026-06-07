@@ -7,10 +7,13 @@ namespace Application.Interfaces
 
         void Remove(User user);
 
+        void Update(User user);
+
         User? GetById(int id);
 
         User? GetByEmail(string email);
 
         IReadOnlyCollection<User> GetAll();
+
     }
 }

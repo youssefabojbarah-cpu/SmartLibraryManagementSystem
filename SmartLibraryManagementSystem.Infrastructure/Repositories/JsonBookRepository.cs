@@ -1,7 +1,6 @@
 using Domain.Entities;
 using System.Text.Json;
 using Application.Interfaces;
-using System.ComponentModel.DataAnnotations;
 namespace Infrastructure.Repositories
 {
     public class JsonBookRepository : IBookRepository
