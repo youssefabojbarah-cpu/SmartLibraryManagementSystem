@@ -7,6 +7,8 @@ namespace Application.Interfaces
 
         void Remove(Category category);
 
+        void Update(Category category);
+
         Category? GetById(int id);
 
         Category? GetByName(string name);

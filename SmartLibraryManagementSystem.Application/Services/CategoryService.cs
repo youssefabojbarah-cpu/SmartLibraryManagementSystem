@@ -1,25 +1,19 @@
+using Application.Interfaces;
 using Domain.Entities;
 namespace Application.Services
 {
     public class CategoryService
     {
-        private int _nextId = 0;
-        private readonly List<Category> _categories;
+        private readonly ICategoryRepository _CategoryRepository;
 
-        public CategoryService()
+        public CategoryService(ICategoryRepository categoryRepository)
         {
-            _categories = new List<Category>();
+            _CategoryRepository = categoryRepository;
         }
 
-        private int GetNextId() => ++_nextId;
         public Category? FindCategoryById(int id)
         {
-            foreach (var category in _categories)
-            {
-                if (category.Id == id)
-                    return category;
-            }
-            return null;
+            return _CategoryRepository.GetById(id);
         }
 
         private Category GetCategoryOrThrow(int id)
@@ -37,34 +31,30 @@ namespace Application.Services
             if (category is null)
                 throw new ArgumentNullException(nameof(category));
 
-            foreach (Category c in _categories)
-            {
-                if (category.Name.ToLower() == c.Name.ToLower())
-                    throw new InvalidOperationException("A category with the same name already exists.");
-            }
+                if (_CategoryRepository.GetByName(category.Name) is not null)
+                    throw new InvalidOperationException
+                        ("A category with the same name already exists.");
 
-            category.SetId(GetNextId());
-
-            _categories.Add(category);
+            _CategoryRepository.Add(category);
         }
 
         public void RemoveCategory(int id)
         {
             Category category = GetCategoryOrThrow(id);
 
-            _categories.Remove(category);
+            _CategoryRepository.Remove(category);
         }
 
         public IReadOnlyCollection<Category> GetAllCategories()
         {
-            return _categories;
+            return _CategoryRepository.GetAll();
         }
 
         public  IReadOnlyCollection<Category> SearchByName(string name)
         {
             List<Category> categories = new List<Category>();
 
-            foreach (var category in _categories)
+            foreach (var category in _CategoryRepository.GetAll())
             {
                 if (category.Name.ToLower() == name.ToLower())
                     categories.Add(category);
