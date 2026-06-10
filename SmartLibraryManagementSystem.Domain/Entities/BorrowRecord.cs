@@ -21,6 +21,22 @@ namespace Domain.Entities
             BorrowDate = DateTime.Now;
         }
 
+        public BorrowRecord(
+            int id ,User user, Book book, DateTime borrowDate ,DateTime? returnDate)
+        {
+            if (user is null)
+                throw new ArgumentNullException(nameof(user));
+
+            if (book is null)
+                throw new ArgumentNullException(nameof(book));
+                
+            Id = id;
+            User = user;
+            Book = book;
+            BorrowDate = borrowDate;
+            ReturnDate = returnDate;
+        }
+
         public void ReturnBook()
         {
             if (ReturnDate is not null)

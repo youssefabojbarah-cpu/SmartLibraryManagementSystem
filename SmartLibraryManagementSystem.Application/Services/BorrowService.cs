@@ -1,26 +1,20 @@
+using Application.Interfaces;
 using Domain.Entities;
 namespace Application.Services
 {
     public class BorrowService
     {
-        private int _nextId = 0;
-        private readonly List<BorrowRecord> _borrowRecords;
+        private readonly IBorrowRepository _borrowRepository;
 
-        public BorrowService()
+        public BorrowService(IBorrowRepository borrowRepository)
         {
-            _borrowRecords = new List<BorrowRecord>();
+            _borrowRepository = borrowRepository;
         }
 
-        private int GetNextId() => ++_nextId;
 
         public BorrowRecord? FindBorrowRecordById(int id)
         {
-            foreach(var borrowRecord in _borrowRecords)
-            {
-                if (borrowRecord.Id == id)
-                    return borrowRecord;
-            }
-            return null;
+            return _borrowRepository.GetById(id);
         }
         
         private BorrowRecord GetBorrowRecordOrThrow(int id)
@@ -41,16 +35,15 @@ namespace Application.Services
             if (!borrowRecord.Book.IsAvailable())
                 throw new InvalidOperationException("Book not available.");
             
-            borrowRecord.SetId(GetNextId());
             
             borrowRecord.Book.DecreaseQuantity();
 
-            _borrowRecords.Add(borrowRecord);
+            _borrowRepository.Add(borrowRecord);
         }
 
         public IReadOnlyCollection<BorrowRecord> GetAllBorrowRecords()
         {
-            return _borrowRecords;
+            return _borrowRepository.GetAll();
         }
 
         public void ReturnBook(int borrowRecordId)
@@ -61,6 +54,8 @@ namespace Application.Services
             borrowRecord.ReturnBook();
 
             borrowRecord.Book.ReturnBook();
+
+            _borrowRepository.Update(borrowRecord);
         }
 
         public IReadOnlyCollection<BorrowRecord> GetActiveBorrowRecords()
@@ -68,7 +63,7 @@ namespace Application.Services
             List<BorrowRecord> activeRecords =
                 new List<BorrowRecord>();
 
-            foreach (BorrowRecord borrowRecord in _borrowRecords)
+            foreach (BorrowRecord borrowRecord in _borrowRepository.GetAll())
             {
                 if (borrowRecord.ReturnDate is null)
                     activeRecords.Add(borrowRecord);
