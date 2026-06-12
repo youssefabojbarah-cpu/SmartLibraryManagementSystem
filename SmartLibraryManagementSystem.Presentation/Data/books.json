@@ -1,0 +1,44 @@
+[
+  {
+    "Id": 1,
+    "Title": "Clean Code",
+    "Author": "Robert Martin",
+    "ISBN": "97801323500884",
+    "Category": {
+      "Id": 3,
+      "Name": "Software Engineering",
+      "Description": null
+    },
+    "Quantity": 5,
+    "AvailableQuantity": 5,
+    "PublishedYear": 2008
+  },
+  {
+    "Id": 2,
+    "Title": "CLR via C#",
+    "Author": "Jeffrey Richter",
+    "ISBN": "9780735667457",
+    "Category": {
+      "Id": 3,
+      "Name": "Software Engineering",
+      "Description": null
+    },
+    "Quantity": 12,
+    "AvailableQuantity": 12,
+    "PublishedYear": 2012
+  },
+  {
+    "Id": 3,
+    "Title": "Introduction to Algorithms",
+    "Author": "Thomas Comen",
+    "ISBN": "9780262033848",
+    "Category": {
+      "Id": 2,
+      "Name": "Algorithms",
+      "Description": null
+    },
+    "Quantity": 9,
+    "AvailableQuantity": 9,
+    "PublishedYear": 2009
+  }
+]

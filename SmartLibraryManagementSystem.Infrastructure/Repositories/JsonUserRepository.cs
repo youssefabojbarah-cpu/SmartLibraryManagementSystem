@@ -5,7 +5,7 @@ namespace Infrastructure.Repositories
 {
     public class JsonUserRepository : IUserRepository
     {
-        private const string FilePath = "users.json";
+        private const string FilePath = "Data/users.json";
         private readonly List<User> _users;
 
         public JsonUserRepository()

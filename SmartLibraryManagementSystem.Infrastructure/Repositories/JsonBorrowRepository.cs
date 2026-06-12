@@ -6,7 +6,7 @@ namespace Infrastructure.Repositories
 {
     public class JsonBorrowRepository : IBorrowRepository
     {
-        private const string FilePath = "borrowRecords.json";
+        private const string FilePath = "Data/borrowRecords.json";
 
         private readonly IUserRepository _userRepository;
 

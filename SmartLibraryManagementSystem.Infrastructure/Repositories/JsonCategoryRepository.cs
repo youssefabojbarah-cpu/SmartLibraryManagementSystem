@@ -6,7 +6,7 @@ namespace Infrastructure.Repositories
 {
     public class JsonCategoryRepository : ICategoryRepository
     {
-        private const string FilePath = "category.json";
+        private const string FilePath = "Data/category.json";
         private readonly List<Category> _categories;
 
         public JsonCategoryRepository()

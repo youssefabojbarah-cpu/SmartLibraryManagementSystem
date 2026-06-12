@@ -5,7 +5,7 @@ namespace Infrastructure.Repositories
 {
     public class JsonBookRepository : IBookRepository
     {
-        private const string FilePath = "books.json";
+        private const string FilePath = "Data/books.json";
 
         private readonly List<Book> _books;
 

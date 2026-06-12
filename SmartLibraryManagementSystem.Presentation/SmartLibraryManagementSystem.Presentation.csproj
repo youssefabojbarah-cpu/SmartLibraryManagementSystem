@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\SmartLibraryManagementSystem.Application\SmartLibraryManagementSystem.Application.csproj" />
+    <ProjectReference Include="..\SmartLibraryManagementSystem.Infrastructure\SmartLibraryManagementSystem.Infrastructure.csproj" />
   </ItemGroup>
 
   <PropertyGroup>

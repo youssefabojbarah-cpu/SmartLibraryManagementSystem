@@ -1,0 +1,16 @@
+[
+  {
+    "Id": 1,
+    "UserId": 1,
+    "BookId": 2,
+    "BorrowDate": "2026-06-12T15:46:21.1868172+03:00",
+    "ReturnDate": null
+  },
+  {
+    "Id": 2,
+    "UserId": 2,
+    "BookId": 1,
+    "BorrowDate": "2026-06-12T15:46:37.0020671+03:00",
+    "ReturnDate": null
+  }
+]
