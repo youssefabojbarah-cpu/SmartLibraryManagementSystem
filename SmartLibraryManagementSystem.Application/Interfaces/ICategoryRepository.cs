@@ -5,9 +5,7 @@ namespace Application.Interfaces
     {
         void Add(Category category);
 
-        void Remove(Category category);
-
-        void Update(Category category);
+        void Remove(int categoryId);
 
         Category? GetById(int id);
 

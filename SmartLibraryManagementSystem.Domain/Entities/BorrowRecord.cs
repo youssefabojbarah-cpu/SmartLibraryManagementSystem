@@ -2,7 +2,7 @@ namespace Domain.Entities
 {
     public class BorrowRecord
     {
-        public int Id { get; private set; }
+        public int Id { get; set; }
         public User User { get; private set; }
         public Book Book { get; private set; }
         public DateTime BorrowDate { get; private set; }
@@ -43,11 +43,6 @@ namespace Domain.Entities
                 throw new InvalidOperationException("Book has already been returned."); 
             
             ReturnDate = DateTime.Now;
-        }
-
-        public void SetId(int id)
-        {
-            Id = id;
         }
 
     }

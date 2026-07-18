@@ -5,9 +5,7 @@ namespace Application.Interfaces
     {
         void Add(User user);
 
-        void Remove(User user);
-
-        void Update(User user);
+        void Remove(int userId);
 
         User? GetById(int id);
 

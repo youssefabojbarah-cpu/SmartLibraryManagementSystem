@@ -5,10 +5,8 @@ namespace Application.Interfaces
     {
         void Add(Book book);
 
-        void Remove(Book book);
-
-        void Update(Book book);
-
+        void Remove(int bookId);
+        
         Book? GetById(int id);
 
         Book? GetByISBN(string isbn);

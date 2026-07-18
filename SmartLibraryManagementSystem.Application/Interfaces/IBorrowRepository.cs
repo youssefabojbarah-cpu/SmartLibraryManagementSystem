@@ -5,9 +5,7 @@ namespace Application.Interfaces
     {
         void Add(BorrowRecord borrowRecord);
 
-        void Remove(BorrowRecord borrowRecord);
-
-        void Update(BorrowRecord borrowRecord);
+        void Remove(int borrowRecordId);
 
         BorrowRecord? GetById(int id);
 

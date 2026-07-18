@@ -54,8 +54,6 @@ namespace Application.Services
             borrowRecord.ReturnBook();
 
             borrowRecord.Book.ReturnBook();
-
-            _borrowRepository.Update(borrowRecord);
         }
 
         public IReadOnlyCollection<BorrowRecord> GetActiveBorrowRecords()

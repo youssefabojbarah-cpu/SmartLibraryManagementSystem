@@ -2,7 +2,7 @@ namespace Domain.Entities
 {
     public class Category
     {
-        public int Id { get; private set; }
+        public int Id { get; set; }
         public string Name { get; private set; }
         public string? Description { get; private set; }
 
@@ -15,18 +15,18 @@ namespace Domain.Entities
             Description = description;         
         }
 
-        public void UpdateCategory(string name, string? description = null)
+        public Category(int id, string name, string? description = null)
         {
+            if (id <= 0)
+                throw new ArgumentOutOfRangeException(nameof(id),
+                "Id Cannot Not Be Less Than Or Uqual Zero");
+
             if (string.IsNullOrWhiteSpace(name))
                 throw new ArgumentException("Category name cannot be empty.");
 
-            Name = name;
-            Description = description;
-        }
-
-        public void SetId(int id)
-        {
             Id = id;
+            Name = name;
+            Description = description;         
         }
     }
 }

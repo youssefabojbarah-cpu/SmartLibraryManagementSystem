@@ -26,23 +26,9 @@ namespace Application.Services
             return category;
         }
 
-        public void AddCategory(Category category)
-        {
-            if (category is null)
-                throw new ArgumentNullException(nameof(category));
-
-                if (_CategoryRepository.GetByName(category.Name) is not null)
-                    throw new InvalidOperationException
-                        ("A category with the same name already exists.");
-
-            _CategoryRepository.Add(category);
-        }
-
         public void RemoveCategory(int id)
         {
-            Category category = GetCategoryOrThrow(id);
-
-            _CategoryRepository.Remove(category);
+            _CategoryRepository.Remove(id);
         }
 
         public IReadOnlyCollection<Category> GetAllCategories()

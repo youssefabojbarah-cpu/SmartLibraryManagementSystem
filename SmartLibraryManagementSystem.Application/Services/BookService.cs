@@ -39,50 +39,14 @@ namespace Application.Services
 
         public void RemoveBook(int id)
         {
-            Book book = GetBookOrThrow(id);
-
-            _bookRepository.Remove(book);
+            _bookRepository.Remove(id);
         }
-
-        public void ChangeTitle(int id, string newTitle)
-        {
-            Book book = GetBookOrThrow(id);
-
-            book.ChangeTitle(newTitle);
-
-            _bookRepository.Update(book);
-        }
-
-        public void ChangeAuthor(int id, string newAuthor)
-        {
-            Book book = GetBookOrThrow(id);
             
-            book.ChangeAuthor(newAuthor);
-
-            _bookRepository.Update(book);
-        }
-
-        public void ChangeCategory(int id, Category newCategory)
-        {
-            Book book = GetBookOrThrow(id);
-            
-            book.ChangeCategory(newCategory);
-
-            _bookRepository.Update(book);
-        }
-
-        public void ChangePublishedYear(int id, int newPublishedYear)
-        {
-            Book book = GetBookOrThrow(id);
-                
-            book.ChangePublishedYear(newPublishedYear);
-
-            _bookRepository.Update(book);
-        }
         public IReadOnlyCollection<Book> GetAllBooks()
         {
             return _bookRepository.GetAll();
         }
+
         public Book? SearchByTitle(string title)
         {
             foreach (Book book in _bookRepository.GetAll())
@@ -92,6 +56,7 @@ namespace Application.Services
             }
             return null;
         }
+
         public IReadOnlyCollection<Book> SearchByAuthor(string Author)
         {
             List<Book> booksByAuthor = new List<Book>();
