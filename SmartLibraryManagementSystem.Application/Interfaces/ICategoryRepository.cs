@@ -1,16 +1,14 @@
 using Domain.Entities;
-namespace Application.Interfaces
+namespace Application.Interfaces;
+public interface ICategoryRepository
 {
-    public interface ICategoryRepository
-    {
-        void Add(Category category);
+    void Add(Category category);
 
-        void Remove(int categoryId);
+    void Remove(int categoryId);
 
-        Category? GetById(int id);
+    Category? GetById(int id);
 
-        Category? GetByName(string name);
+    Category? GetByName(string name);
 
-        IReadOnlyCollection<Category> GetAll();
-    }
+    IReadOnlyCollection<Category> GetAll();
 }

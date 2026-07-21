@@ -1,16 +1,14 @@
 using Domain.Entities;
-namespace Application.Interfaces
+namespace Application.Interfaces;
+public interface IBookRepository
 {
-    public interface IBookRepository
-    {
-        void Add(Book book);
+    void Add(Book book);
 
-        void Remove(int bookId);
-        
-        Book? GetById(int id);
+    void Remove(int bookId);
+    
+    Book? GetById(int id);
 
-        Book? GetByISBN(string isbn);
+    Book? GetByISBN(string isbn);
 
-        IReadOnlyCollection<Book> GetAll();
-    }
+    IReadOnlyCollection<Book> GetAll();
 }

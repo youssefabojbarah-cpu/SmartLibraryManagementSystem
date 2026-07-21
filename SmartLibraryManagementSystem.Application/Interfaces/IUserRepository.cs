@@ -1,17 +1,15 @@
 using Domain.Entities;
-namespace Application.Interfaces
+namespace Application.Interfaces;
+public interface IUserRepository
 {
-    public interface IUserRepository
-    {
-        void Add(User user);
+    void Add(User user);
 
-        void Remove(int userId);
+    void Remove(int userId);
 
-        User? GetById(int id);
+    User? GetById(int id);
 
-        User? GetByEmail(string email);
+    User? GetByEmail(string email);
 
-        IReadOnlyCollection<User> GetAll();
+    IReadOnlyCollection<User> GetAll();
 
-    }
 }

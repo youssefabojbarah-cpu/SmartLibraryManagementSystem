@@ -1,60 +1,61 @@
 ﻿using Application.Services;
 using Application.Interfaces;
 using Infrastructure.Repositories;
+using Infrastructure.Database;
 using Presentation.Menus;
-
-namespace Presentation.Program
+namespace Presentation;
+public class Program
 {
-    public class Program
+    public static void Main(string[] args)
     {
-        public static void Main(string[] args)
-        {
-            IBookRepository bookRepository =
-                new JsonBookRepository();
+        string connectionString =
+            "Server=.;Database=SmartLibraryDB;Trusted_Connection=True;TrustServerCertificate=True;";
 
-            IUserRepository userRepository =
-                new JsonUserRepository();
+        SqlConnectionFactory connectionFactory = new SqlConnectionFactory(connectionString);
 
-            ICategoryRepository categoryRepository =
-                new JsonCategoryRepository();
+        IBookRepository bookRepository =
+            new BookRepository(connectionFactory);
 
-            IBorrowRepository borrowRepository =
-                new JsonBorrowRepository(
-                    userRepository,
-                    bookRepository);
+        IUserRepository userRepository =
+            new UserRepository(connectionFactory);
 
-            BookService bookService =
-                new BookService(bookRepository);
+        ICategoryRepository categoryRepository =
+            new CategoryRepository(connectionFactory);
 
-            UserService userService =
-                new UserService(userRepository);
+        IBorrowRepository borrowRepository =
+            new BorrowRepository(connectionFactory);
 
-            CategoryService categoryService =
-                new CategoryService(categoryRepository);
+        BookService bookService =
+            new BookService(bookRepository);
 
-            BorrowService borrowService =
-                new BorrowService(borrowRepository);
+        UserService userService =
+            new UserService(userRepository);
 
-            BookMenu bookMenu =
-                new BookMenu(bookService, categoryService);
+        CategoryService categoryService =
+            new CategoryService(categoryRepository);
 
-            UserMenu userMenu =
-                new UserMenu(userService);
+        BorrowService borrowService =
+            new BorrowService(borrowRepository, bookRepository, userRepository);
 
-            CategoryMenu categoryMenu =
-                new CategoryMenu(categoryService);
+        BookMenu bookMenu =
+            new BookMenu(bookService, categoryService);
 
-            BorrowMenu borrowMenu =
-                new BorrowMenu(borrowService, userService, bookService);
+        UserMenu userMenu =
+            new UserMenu(userService);
 
-            MainMenu mainMenu =
-                new MainMenu(
-                    bookMenu,
-                    userMenu,
-                    categoryMenu,
-                    borrowMenu);
+        CategoryMenu categoryMenu =
+            new CategoryMenu(categoryService);
 
-            mainMenu.Run();
-        }
+        BorrowMenu borrowMenu =
+            new BorrowMenu(borrowService);
+
+        MainMenu mainMenu =
+            new MainMenu(
+                bookMenu,
+                userMenu,
+                categoryMenu,
+                borrowMenu);
+
+        mainMenu.Run();
     }
 }

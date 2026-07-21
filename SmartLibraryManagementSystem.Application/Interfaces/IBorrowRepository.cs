@@ -1,14 +1,16 @@
 using Domain.Entities;
-namespace Application.Interfaces
+namespace Application.Interfaces;
+public interface IBorrowRepository
 {
-    public interface IBorrowRepository
-    {
-        void Add(BorrowRecord borrowRecord);
+    void Add(BorrowRecord borrowRecord);
 
-        void Remove(int borrowRecordId);
+    void Remove(int borrowRecordId);
 
-        BorrowRecord? GetById(int id);
+    void ReturnBook(int borrowRecordId);
 
-        IReadOnlyCollection<BorrowRecord> GetAll();
-    }
+    BorrowRecord? GetById(int id);
+
+    IReadOnlyCollection<BorrowRecord> GetAll();
+
+    IReadOnlyCollection<BorrowRecord> GetActive();
 }

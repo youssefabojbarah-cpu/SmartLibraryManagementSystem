@@ -1,0 +1,8 @@
+IF DB_ID('SmartLibraryDB') IS NULL
+BEGIN
+	CREATE DATABASE SmartLibraryDB;
+END;
+GO
+
+USE SmartLibraryDB;
+GO

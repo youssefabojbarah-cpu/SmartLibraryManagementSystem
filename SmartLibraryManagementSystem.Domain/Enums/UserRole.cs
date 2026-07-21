@@ -1,8 +1,8 @@
-namespace Domain.Enums
+namespace Domain.Enums;
+
+public enum UserRole
 {
-    public enum UserRole
-    {
-        Admin = 1,
-        Member = 2
-    }
+    Admin = 1,
+    
+    Member = 2
 }

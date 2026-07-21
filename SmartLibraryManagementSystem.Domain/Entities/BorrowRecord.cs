@@ -1,49 +1,55 @@
-namespace Domain.Entities
+namespace Domain.Entities;
+public class BorrowRecord
 {
-    public class BorrowRecord
+    public int Id { get; private set; }
+    
+    public DateTime BorrowDate { get; private set; }
+
+    public DateTime? ReturnDate { get; private set; }
+
+    public int UserId { get; private set; }
+
+    public int BookId { get; private set; }
+
+    public BorrowRecord(int userId, int bookId)
     {
-        public int Id { get; set; }
-        public User User { get; private set; }
-        public Book Book { get; private set; }
-        public DateTime BorrowDate { get; private set; }
-        public DateTime? ReturnDate { get; private set; }
+        if (userId <= 0)
+            throw new ArgumentOutOfRangeException(nameof(userId));
 
-        public BorrowRecord(User user, Book book)
-        {
-            if (user is null)
-                throw new ArgumentNullException(nameof(user));
+        if (bookId <= 0)
+            throw new ArgumentOutOfRangeException(nameof(bookId));
 
-            if (book is null)
-                throw new ArgumentNullException(nameof(book));
-
-            User = user;
-            Book = book;
-            BorrowDate = DateTime.Now;
-        }
-
-        public BorrowRecord(
-            int id ,User user, Book book, DateTime borrowDate ,DateTime? returnDate)
-        {
-            if (user is null)
-                throw new ArgumentNullException(nameof(user));
-
-            if (book is null)
-                throw new ArgumentNullException(nameof(book));
-                
-            Id = id;
-            User = user;
-            Book = book;
-            BorrowDate = borrowDate;
-            ReturnDate = returnDate;
-        }
-
-        public void ReturnBook()
-        {
-            if (ReturnDate is not null)
-                throw new InvalidOperationException("Book has already been returned."); 
-            
-            ReturnDate = DateTime.Now;
-        }
-
+        UserId = userId;
+        BookId = bookId;
     }
+
+
+    public BorrowRecord(
+        int id, DateTime borrowDate, DateTime? returnDate, int userId, int bookId)
+    {
+        if (id <= 0)
+            throw new ArgumentOutOfRangeException(nameof(id));
+
+        if (userId <= 0)
+            throw new ArgumentOutOfRangeException(nameof(userId));
+
+        if (bookId <= 0)
+            throw new ArgumentOutOfRangeException(nameof(bookId));
+
+        Id = id;
+        UserId = userId;
+        BookId = bookId;
+        BorrowDate = borrowDate;
+        ReturnDate = returnDate;
+    }
+
+
+    public void ReturnBook()
+    {
+        if (ReturnDate is not null)
+            throw new InvalidOperationException("Book has already been returned."); 
+        
+        ReturnDate = DateTime.Now;
+    }
+
 }

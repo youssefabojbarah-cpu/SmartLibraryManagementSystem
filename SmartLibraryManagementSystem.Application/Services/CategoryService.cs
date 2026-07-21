@@ -1,52 +1,52 @@
 using Application.Interfaces;
 using Domain.Entities;
-namespace Application.Services
+namespace Application.Services;
+
+public class CategoryService
 {
-    public class CategoryService
+    private readonly ICategoryRepository _categoryRepository;
+
+    public CategoryService(ICategoryRepository categoryRepository)
     {
-        private readonly ICategoryRepository _CategoryRepository;
+        _categoryRepository = categoryRepository;
+    }
 
-        public CategoryService(ICategoryRepository categoryRepository)
-        {
-            _CategoryRepository = categoryRepository;
-        }
 
-        public Category? FindCategoryById(int id)
-        {
-            return _CategoryRepository.GetById(id);
-        }
+    public Category GetCategoryById(int id)
+    {
+        Category? category = _categoryRepository.GetById(id);
 
-        private Category GetCategoryOrThrow(int id)
-        {
-            Category? category = FindCategoryById(id);
+        if(category is null)
+            throw new InvalidOperationException("Category not found.");
 
-            if (category is null)
-                throw new InvalidOperationException("Category not found");
-            
-            return category;
-        }
+        return category;
+    }
 
-        public void RemoveCategory(int id)
-        {
-            _CategoryRepository.Remove(id);
-        }
+    public void AddCategory(Category category)
+    {
+        if (_categoryRepository.GetByName(category.Name) is not null)
+            throw new InvalidOperationException("Category already exists.");
 
-        public IReadOnlyCollection<Category> GetAllCategories()
-        {
-            return _CategoryRepository.GetAll();
-        }
+        _categoryRepository.Add(category);
+    }
 
-        public  IReadOnlyCollection<Category> SearchByName(string name)
-        {
-            List<Category> categories = new List<Category>();
+    
+    public IReadOnlyCollection<Category> GetAllCategories() => _categoryRepository.GetAll();
 
-            foreach (var category in _CategoryRepository.GetAll())
-            {
-                if (category.Name.ToLower() == name.ToLower())
-                    categories.Add(category);
-            }
 
-            return categories;
-        }
+    public Category GetCategoryByName(string name)
+    {
+        Category? category = _categoryRepository.GetByName(name);
+
+        if(category is null)
+            throw new InvalidOperationException("Category not found.");
+
+        return category;
+    }
+
+
+    public void RemoveCategory(int id)
+    {
+        _categoryRepository.Remove(id);
     }
 }
